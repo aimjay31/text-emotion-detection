@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forma — Emotion analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="20" cy="20" rx="10" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="10" ry="18" transform="rotate(-45 20 20)"/></svg>forma</div>
+  <button id="about" aria-haspopup="dialog">How it works <span>↗</span></button>
+</header>
+<main>
+  <figure aria-hidden="true"><canvas width="1200" height="1200"></canvas></figure>
+  <section>
+    <div class="eyebrow"><i></i> Text emotion analyzer</div>
+    <h1>Feel the <br><em>words.</em></h1>
+    <p>Enter a sentence to discover the emotion behind it.</p>
+    <form>
+      <label for="sentence">Your sentence</label>
+      <textarea id="sentence" rows="3" maxlength="1000" placeholder="I can’t stop smiling today…" required></textarea>
+      <div class="actions"><small id="count">0 / 1000</small>
+      <button id="analyze">Analyze Emotion <span>→</span></button></div>
+    </form>
+    <div id="result" role="status" aria-live="polite"></div>
+    <div class="examples">Try an example <button data-sample="I finally got the job I dreamed of!">Excited</button><button data-sample="I miss the way we used to laugh together.">Nostalgic</button><button data-sample="I’m scared I might fail tomorrow’s exam.">Worried</button></div>
+  </section>
+</main>
+<dialog aria-labelledby="title">
+  <button id="close" aria-label="Close">×</button>
+  <h2 id="title">How it works</h2>
+  <p>Forma sends your sentence to the Flask server. A TF-IDF vectorizer converts the text into numbers, then the trained classifier predicts an emotion. A label encoder turns that prediction into a name.</p>
+  <p>The result is an estimate. Sarcasm, mixed feelings and missing context can change the meaning.</p>
+</dialog>
+</body>
+</html>

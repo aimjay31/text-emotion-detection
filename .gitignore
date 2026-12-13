@@ -1,0 +1,37 @@
+# Python and Jupyter
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Flask and secrets
+.env
+.env.*
+!.env.example
+.flaskenv
+instance/
+*.log
+*.pem
+*.key
+
+# Keep the three deployed model files in Git
+/models/_backups/
+/dataset/*.csv
+
+# Local tools
+/.github/modernize/
+.vscode/
+.idea/
+node_modules/
+.DS_Store
+Thumbs.db
